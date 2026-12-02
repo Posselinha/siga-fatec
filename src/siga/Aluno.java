@@ -32,6 +32,21 @@ public class Aluno extends Pessoa {
         this.matricula = matricula;
     }
 
+    /**
+     * Altera a média do aluno somente quando o valor está dentro da faixa
+     * permitida.
+     *
+     * <p>Quando o valor fica fora da faixa, o método não lança exceção: ele
+     * apenas imprime "Média só pode ficar entre 0 e 10" na tela e mantém a
+     * média que o aluno já tinha, sendo {@code 0.0} caso nenhuma média válida
+     * tenha sido informada antes. Ou seja, quem chama não tem como saber pelo
+     * retorno se o valor foi aceito ou não, visto que o método é
+     * {@code void}.</p>
+     *
+     * @param media nova média do aluno, aceita somente entre {@code 0} e
+     *              {@code 10} (os dois inclusos); valores negativos ou maiores
+     *              que {@code 10} são ignorados
+     */
     public void setMedia(double media) {
         if (media < 0 || media > 10) {
             // Iria usar throw mas ele está impedindo o código de executar por completo
